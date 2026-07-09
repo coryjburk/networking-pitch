@@ -8,7 +8,7 @@ A browser-based tool for practicing and refining your networking pitch. Record y
 
 ## Live Link
 
-**[Networking Pitch (vC)]( https://coryjburk.github.io/networking-pitch/ )**
+**[Networking Pitch]( https://coryjburk.github.io/networking-pitch_vc/ )**
 
 ---
 
