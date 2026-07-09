@@ -6,6 +6,13 @@ A browser-based tool for practicing and refining your networking pitch. Record y
 
 ---
 
+## Live Link
+
+**[Networking Pitch (vC)]( https://coryjburk.github.io/networking-pitch/ )**
+
+---
+
+
 ## Before you start
 
 **Use Google Chrome or Microsoft Edge.** The tool relies on browser speech recognition that does not work in Safari or Firefox. If you open it in an unsupported browser, the recording button is disabled and you'll see a notice.
