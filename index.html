@@ -1,0 +1,1495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Networking Pitch Coach · Full-Time MBA Program</title>
+<!-- Chart.js pinned to 4.4.1 with SRI so a future major release can't silently break the chart -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js"
+        integrity="sha384-dug+JxfBvklEQdJ4AYuBBAIScUz0bVN73xpy273gcAwHjb3qI0fXmuYNaNfdyYJG"
+        crossorigin="anonymous"></script>
+<style>
+  body {
+    font-family: Arial, Helvetica, sans-serif;
+    color: #000000;
+    margin: 0;
+    padding: 0;
+    background-color: #f4f4f4;
+  }
+  .header {
+    background-color: #ffffff;
+    border-bottom: 4px solid #CC0000;
+    padding: 24px 20px 18px 20px;
+    text-align: center;
+  }
+  .header .eyebrow {
+    color: #CC0000;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 13px;
+    font-weight: bold;
+    margin: 0 0 6px 0;
+  }
+  .header h1 {
+    color: #1a1a1a;
+    margin: 0;
+    font-size: 30px;
+  }
+  .container {
+    max-width: 950px;
+    margin: 30px auto;
+    background: white;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+  }
+  h2, h3, h4 {
+    color: #CC0000;
+  }
+
+  /* Tabs Styling */
+  .tabs {
+    display: flex;
+    flex-wrap: wrap;
+    border-bottom: 2px solid #CC0000;
+    margin-bottom: 20px;
+  }
+  .tab-btn {
+    background: #f4f4f4;
+    color: #000000;
+    border: none;
+    padding: 12px 20px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 5px 5px 0 0;
+    margin-right: 5px;
+    transition: all 0.3s;
+  }
+  .tab-btn:hover {
+    background: #e0e0e0;
+  }
+  .tab-btn:focus-visible {
+    outline: 3px solid #005587;
+    outline-offset: 2px;
+  }
+  .tab-btn.active {
+    background: #CC0000;
+    color: white;
+  }
+  .tab-content {
+    display: none;
+    animation: fadeIn 0.3s;
+  }
+  .tab-content.active {
+    display: block;
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .tab-content { animation: none; }
+    .warning-speed { animation: none !important; }
+  }
+
+  /* Guide Styling */
+  .guide-section {
+    background: #f9f9f9;
+    border-left: 4px solid #CC0000;
+    padding: 15px;
+    margin-bottom: 20px;
+  }
+  .browser-warning {
+    background-color: #fff3cd;
+    color: #856404;
+    padding: 10px;
+    border-radius: 4px;
+    border: 1px solid #ffeeba;
+    font-size: 14px;
+    margin-bottom: 20px;
+    text-align: center;
+    font-weight: bold;
+  }
+  .browser-warning.unsupported {
+    background-color: #f8d7da;
+    color: #721c24;
+    border-color: #f5c6cb;
+  }
+
+  /* Status line (aria-live announcements) */
+  .status-line {
+    min-height: 20px;
+    font-size: 14px;
+    font-weight: bold;
+    color: #CC0000;
+    margin-bottom: 10px;
+  }
+
+  /* Recording Dashboard & Controls */
+  .controls-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 20px;
+    background: #f9f9f9;
+    padding: 15px;
+    border-radius: 5px;
+    border: 1px solid #ddd;
+  }
+  .audience-selector {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 320px;
+  }
+  .audience-selector select {
+    padding: 10px;
+    font-size: 15px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    margin-top: 5px;
+  }
+  .btn-group {
+    display: flex;
+    gap: 10px;
+  }
+
+  .dashboard {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    margin-bottom: 25px;
+    gap: 10px;
+  }
+  .metric {
+    background: #f4f4f4;
+    padding: 15px;
+    border-radius: 5px;
+    flex: 1;
+    min-width: 110px;
+    text-align: center;
+    border-bottom: 3px solid #CC0000;
+    transition: all 0.3s ease;
+  }
+  .metric span {
+    display: block;
+    font-size: 22px;
+    font-weight: bold;
+    color: #CC0000;
+    margin-top: 5px;
+  }
+  .warning-speed {
+    background-color: #ffcccc !important;
+    border-bottom: 3px solid #990000 !important;
+    animation: pulse 1s infinite alternate;
+  }
+  .warning-speed span {
+    color: #990000 !important;
+  }
+  @keyframes pulse {
+    from { background-color: #ffcccc; }
+    to { background-color: #ffe6e6; }
+  }
+  .warning-slow {
+    background-color: #ffe8cc !important;
+    border-bottom: 3px solid #b26a00 !important;
+  }
+  .warning-slow span {
+    color: #b26a00 !important;
+  }
+
+  /* Storage meter */
+  .storage-meter {
+    background: #f9f9f9;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    padding: 12px 15px;
+    margin: 15px 0;
+    font-size: 13px;
+    color: #444;
+  }
+  .storage-meter-bar {
+    background: #e0e0e0;
+    border-radius: 10px;
+    height: 10px;
+    margin-top: 8px;
+    overflow: hidden;
+  }
+  .storage-meter-fill {
+    background: #007A33;
+    height: 100%;
+    width: 0%;
+    border-radius: 10px;
+    transition: width 0.3s;
+  }
+  .storage-meter.level-warn .storage-meter-fill { background: #D08B1B; }
+  .storage-meter.level-critical .storage-meter-fill { background: #CC0000; }
+  .storage-meter.level-warn { border-color: #D08B1B; }
+  .storage-meter.level-critical { border-color: #CC0000; color: #990000; font-weight: bold; }
+
+  .transcript-box, .prompt-box, .feedback-input {
+    width: 100%;
+    box-sizing: border-box;
+    border: 1px solid #ccc;
+    padding: 15px;
+    border-radius: 5px;
+    background: #fafafa;
+    line-height: 1.6;
+    font-size: 15px;
+    margin-bottom: 15px;
+    font-family: inherit;
+  }
+  .transcript-box {
+    min-height: 120px;
+  }
+  .prompt-box {
+    min-height: 250px;
+    resize: vertical;
+  }
+  .feedback-input {
+    min-height: 150px;
+    resize: vertical;
+  }
+
+  .score-input-container {
+    background: #f9f9f9;
+    padding: 15px;
+    border-left: 4px solid #CC0000;
+    margin-bottom: 15px;
+    border-radius: 4px;
+  }
+  .score-input-container input {
+    padding: 10px;
+    font-size: 18px;
+    width: 100px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    margin-left: 10px;
+    font-weight: bold;
+    color: #CC0000;
+  }
+  .score-hint {
+    font-size: 13px;
+    color: #666;
+    margin: 8px 0 0 0;
+  }
+
+  .highlight-filler {
+    background-color: #ffcccc;
+    color: #CC0000;
+    font-weight: bold;
+    padding: 0 4px;
+    border-radius: 3px;
+  }
+
+  /* Buttons */
+  button.action-btn {
+    background-color: #CC0000;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    font-size: 15px;
+    font-weight: bold;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background 0.3s;
+  }
+  button.action-btn:hover {
+    background-color: #990000;
+  }
+  button.action-btn:focus-visible {
+    outline: 3px solid #005587;
+    outline-offset: 2px;
+  }
+  button.action-btn:disabled {
+    background-color: #999;
+    cursor: not-allowed;
+  }
+  button.recording {
+    background-color: #000000 !important;
+  }
+  button.reset-btn {
+    background-color: #666;
+  }
+  button.reset-btn:hover {
+    background-color: #444;
+  }
+  button.delete-entry-btn {
+    background: none;
+    border: 1px solid #ccc;
+    color: #666;
+    font-size: 12px;
+    padding: 4px 10px;
+    border-radius: 4px;
+    cursor: pointer;
+    margin-top: 8px;
+  }
+  button.delete-entry-btn:hover {
+    border-color: #CC0000;
+    color: #CC0000;
+  }
+
+  /* Chart & Saved Items */
+  .chart-container {
+    width: 100%;
+    max-width: 800px;
+    margin: 0 auto 30px auto;
+    background: #fff;
+    padding: 15px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    box-sizing: border-box;
+  }
+  .legend-box {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 10px;
+    font-size: 13px;
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+  }
+  .legend-color {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    margin-right: 5px;
+  }
+  .history-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+  }
+
+  .saved-item {
+    background: #ffffff;
+    border: 1px solid #ddd;
+    border-left: 4px solid #CC0000;
+    padding: 15px;
+    margin-bottom: 15px;
+    border-radius: 4px;
+    position: relative;
+  }
+  .saved-date {
+    font-size: 12px;
+    color: #666;
+    margin-bottom: 10px;
+    font-weight: bold;
+  }
+  .saved-audience {
+    display: inline-block;
+    padding: 3px 8px;
+    border-radius: 3px;
+    font-size: 12px;
+    margin-left: 10px;
+    color: white;
+    font-weight: bold;
+  }
+  .saved-score-badge {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: #CC0000;
+    color: white;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-weight: bold;
+    font-size: 14px;
+  }
+
+  .privacy-note {
+    font-size: 13px;
+    color: #666;
+    font-style: italic;
+    margin-top: 5px;
+  }
+
+  .footer {
+    text-align: center;
+    font-size: 13px;
+    color: #666;
+    padding: 25px 20px 40px 20px;
+  }
+  .footer strong {
+    color: #CC0000;
+  }
+
+  /* Visually hidden (screen reader only) */
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0,0,0,0);
+    white-space: nowrap;
+    border: 0;
+  }
+</style>
+</head>
+<body>
+
+<header class="header">
+  <p class="eyebrow">Full-Time MBA Program &middot; David Eccles School of Business</p>
+  <h1>Networking Pitch Coach</h1>
+</header>
+
+<div class="container">
+
+  <div class="tabs" role="tablist" aria-label="Pitch Coach sections">
+    <button class="tab-btn active" id="tab-guide" role="tab" aria-selected="true" aria-controls="guideTab" onclick="openTab(event, 'guideTab')">1. Pitch Guide</button>
+    <button class="tab-btn" id="tab-record" role="tab" aria-selected="false" tabindex="-1" aria-controls="recordTab" onclick="openTab(event, 'recordTab')">2. Record &amp; Prompt</button>
+    <button class="tab-btn" id="tab-feedback" role="tab" aria-selected="false" tabindex="-1" aria-controls="feedbackTab" onclick="openTab(event, 'feedbackTab')">3. Paste Feedback</button>
+    <button class="tab-btn" id="tab-saved" role="tab" aria-selected="false" tabindex="-1" aria-controls="savedTab" onclick="openTab(event, 'savedTab')">4. Saved History</button>
+  </div>
+
+  <!-- TAB 1: GUIDE -->
+  <div id="guideTab" class="tab-content active" role="tabpanel" aria-labelledby="tab-guide">
+    <h2>How to Give an Impactful Pitch</h2>
+    <p>A networking pitch isn't an interview introduction; it's a tool to invite conversation and establish multiple connection points. Aim for 15-30 seconds (roughly 35-75 words).</p>
+
+    <div class="guide-section">
+      <h3>Get the Most Out of This Tool</h3>
+      <ul>
+        <li><strong>Before &amp; after class:</strong> Draft, record, and refine your pitch here so you arrive with a tested version instead of a first attempt. Afterward, apply the feedback you received from partners and coaches, re-record, and track whether your score improves on the Saved History chart.</li>
+        <li><strong>Before networking events, career fairs, and coffee chats:</strong> Pitches go stale. Re-record a few days before the event to knock off the rust and walk in comfortable, not rehearsing in the parking lot.</li>
+        <li><strong>During class:</strong> Close the laptop. Live feedback from a person is the point of the exercise.</li>
+      </ul>
+      <p style="font-size: 13px; color: #666;">Note: this tool coaches your <em>networking</em> pitch. Your interview introduction ("tell me about yourself") is a different, more structured answer — practice that with your career coach.</p>
+    </div>
+
+    <div class="guide-section">
+      <h3>The F.I.T. Framework</h3>
+      <p>String together these elements to create a compelling, forward-looking introduction:</p>
+      <ul>
+        <li><strong>F</strong>avorite Part: What are you passionate about right now?</li>
+        <li><strong>I</strong>nsights Gained: What have you learned from your recent professional or academic experiences?</li>
+        <li><strong>T</strong>ransition Desired: Where do you want to take your career next?</li>
+      </ul>
+    </div>
+
+    <div class="guide-section">
+      <h3>Non-Verbal Best Practices</h3>
+      <ul>
+        <li>Maintain strong eye contact.</li>
+        <li>Offer a firm handshake.</li>
+        <li>Keep an open, confident posture.</li>
+        <li>Smile and sound genuinely enthusiastic.</li>
+      </ul>
+    </div>
+
+    <div class="guide-section">
+      <h3>Target Audience Strategy</h3>
+      <p>Why does your target audience matter? Pitching to a Tech PM requires a different hook than pitching to a Consulting Partner. Selecting your target audience on the recording tab adjusts how the AI evaluates your pitch for industry-specific relevance. Audience alignment is a smaller component of your score (10 of 100 points) — the fundamentals of a strong networking pitch matter most.</p>
+      <ul>
+        <li><strong>General Professional:</strong> Standard evaluation for broad networking events. Focuses on clarity and general professional appeal.</li>
+        <li><strong>Tech Product Management (PM):</strong> Evaluates for keywords around cross-functional leadership, user-centricity, and data-driven outcomes.</li>
+        <li><strong>Management Consulting (MBB):</strong> Evaluates for structured problem solving, analytical rigor, and client impact.</li>
+        <li><strong>Healthcare Leadership (LDP):</strong> Looks for operational efficiency, systems-thinking, and outcomes-based leadership.</li>
+        <li><strong>Corporate Finance / LDP:</strong> Focuses on strategic growth, ROI, financial acumen, and risk management.</li>
+      </ul>
+      <p>Each audience keeps its own anchored color on the Saved History progress chart, so you can see at a glance which audience you were practicing for as your scores change over time.</p>
+    </div>
+  </div>
+
+  <!-- TAB 2: RECORD & PROMPT -->
+  <div id="recordTab" class="tab-content" role="tabpanel" aria-labelledby="tab-record">
+
+    <div class="browser-warning" id="browserWarning">
+      &#127908; For real-time speech processing, this tool requires Google Chrome or Microsoft Edge.
+    </div>
+
+    <h2>Record Your Pitch</h2>
+    <p>Select your target audience, then click start to deliver your pitch. When finished, generate your AI coaching prompt.</p>
+
+    <div class="status-line" id="statusLine" role="status" aria-live="polite"></div>
+
+    <div class="controls-bar">
+      <div class="audience-selector">
+        <label for="targetAudience"><strong>Target Audience:</strong></label>
+        <select id="targetAudience" onchange="handleAudienceChange()">
+          <option value="General Professional">General Professional</option>
+          <option value="Tech Product Management (PM)">Tech Product Management (PM)</option>
+          <option value="Management Consulting (MBB)">Management Consulting (MBB)</option>
+          <option value="Healthcare Leadership (LDP)">Healthcare Leadership (LDP)</option>
+          <option value="Corporate Finance / LDP">Corporate Finance / LDP</option>
+        </select>
+      </div>
+      <div class="btn-group">
+        <button id="recordBtn" class="action-btn" onclick="toggleRecording()">Start Pitching</button>
+        <button class="action-btn reset-btn" onclick="resetSession()">Discard &amp; Restart</button>
+      </div>
+    </div>
+
+    <div class="dashboard">
+      <div class="metric">Words <span id="wordCount">0</span></div>
+      <div class="metric" id="durationCard">Duration <span id="duration">0s</span></div>
+      <div class="metric" id="wpmCard">WPM <span id="wpm">0</span></div>
+      <div class="metric">Fillers <span id="fillerCount">0</span></div>
+      <div class="metric">Max Pause <span id="longestPause">0s</span></div>
+    </div>
+
+    <h3 id="transcriptLabel">Live Transcript</h3>
+    <div class="transcript-box" id="transcript" role="region" aria-labelledby="transcriptLabel">Your pitch transcript will appear here in real-time...</div>
+
+    <h3>AI Coaching Prompt (100-Point Rubric)</h3>
+    <p>Copy this text and paste it into ChatGPT, Gemini, or Claude to receive your score and tailored feedback.</p>
+    <textarea class="prompt-box" id="aiPrompt" readonly aria-label="Generated AI coaching prompt">Your generated prompt will appear here after you record your pitch...</textarea>
+    <button class="action-btn" id="copyBtn" onclick="copyPrompt()">Copy Prompt to Clipboard</button>
+    <span id="copyConfirmation" style="color: #CC0000; font-weight: bold; display: none; margin-left: 10px;" role="status">Copied!</span>
+    <p class="privacy-note">Privacy Note: This tool uses your browser's built-in speech recognition, which may send your audio to the browser vendor (e.g., Google) for transcription. Do not include sensitive personal information in your pitch or when pasting into external AI tools.</p>
+  </div>
+
+  <!-- TAB 3: PASTE FEEDBACK -->
+  <div id="feedbackTab" class="tab-content" role="tabpanel" aria-labelledby="tab-feedback">
+    <h2>Save Your AI Coaching Feedback</h2>
+    <p>Paste the response you received from the AI tool below to save it to your history and progress chart.</p>
+
+    <textarea class="feedback-input" id="userFeedback" placeholder="Paste your AI coaching feedback here..." aria-label="AI coaching feedback" oninput="autoExtractScore()"></textarea>
+
+    <div class="score-input-container">
+      <label for="aiScore"><strong>AI Assigned Score (0-100):</strong></label>
+      <input type="number" id="aiScore" min="0" max="100" placeholder="e.g. 85">
+      <p class="score-hint">If your pasted feedback contains a line like "SCORE: 85/100", this field fills in automatically. You can still edit it.</p>
+    </div>
+
+    <button class="action-btn" onclick="saveFeedback()">Save Feedback</button>
+    <span id="saveConfirmation" style="color: #CC0000; font-weight: bold; display: none; margin-left: 10px;" role="status">Feedback Saved!</span>
+  </div>
+
+  <!-- TAB 4: SAVED HISTORY -->
+  <div id="savedTab" class="tab-content" role="tabpanel" aria-labelledby="tab-saved">
+    <h2>Your Coaching History</h2>
+    <p>Review your past pitches and track your score progress. Each line segment and point on the chart is colored by the target audience you were pitching to.</p>
+
+    <!-- Progress Chart -->
+    <div class="chart-container" id="chartWrapper" style="display:none;">
+      <div class="legend-box" id="customLegend"></div>
+      <canvas id="progressChart" role="img" aria-label="Line chart of pitch scores over time, colored by target audience"></canvas>
+    </div>
+    <div class="guide-section" id="chartPlaceholder">
+      <h3>Progress Chart</h3>
+      <p>Your score trend line will appear here once you've saved at least <strong>two</strong> pitches with scores. Each point and line segment takes the color of the target audience you were pitching to, so you can track improvement and see when you switched audiences.</p>
+    </div>
+
+    <div class="history-toolbar">
+      <button class="action-btn" onclick="exportHistory()">Export History (JSON)</button>
+      <button class="action-btn" onclick="document.getElementById('importFileInput').click()">Import History (JSON)</button>
+      <button class="action-btn reset-btn" onclick="clearHistory()">Clear Saved Feedback</button>
+      <button class="action-btn reset-btn" onclick="clearChart()">Clear Progress Chart</button>
+      <input type="file" id="importFileInput" accept=".json,application/json" style="display:none;" onchange="importHistory(event)">
+    </div>
+    <span id="importConfirmation" style="color: #CC0000; font-weight: bold; display: none;" role="status"></span>
+
+    <div class="storage-meter" id="storageMeter" role="status">
+      <span id="storageMeterText">Calculating storage usage...</span>
+      <div class="storage-meter-bar"><div class="storage-meter-fill" id="storageMeterFill"></div></div>
+    </div>
+
+    <p class="privacy-note">Your history is stored only in this browser on this device, in browser storage limited to roughly 5&nbsp;MB. Saved feedback (transcripts and coaching text) uses most of that space; chart score points use almost none. Deleting saved feedback entries frees space without erasing your progress chart. Export a backup before clearing browser data or switching devices.</p>
+
+    <div id="historyContainer" style="margin-top: 20px;"></div>
+  </div>
+
+</div>
+
+<footer class="footer">
+  <strong>Networking Pitch Coach</strong> &middot; Full-Time MBA Program &middot; David Eccles School of Business &middot; University of Utah
+</footer>
+
+<script>
+  // ---------------------------------------------------------------
+  // Constants
+  // ---------------------------------------------------------------
+
+  // Anchored color per target audience (used for chart line segments,
+  // chart points, legend, and history badges)
+  const audienceColors = {
+    "General Professional": "#666666",           // Dark Gray
+    "Tech Product Management (PM)": "#005587",   // Blue
+    "Management Consulting (MBB)": "#CC0000",    // Eccles Red
+    "Healthcare Leadership (LDP)": "#007A33",    // Green
+    "Corporate Finance / LDP": "#D08B1B"         // Gold
+  };
+
+  // Filler patterns. Deliberately conservative: common words like
+  // "so", "right", "just", and "actually" are excluded because they are
+  // legitimate words far more often than they are fillers, and false
+  // positives inflate the count fed to the AI rubric.
+  // "like" is included but excludes "like to", "would like", "I'd like",
+  // and comparative "looks/feels/seems/sounds like".
+  const fillerPatterns = [
+    { label: "um",          regex: /\bum+\b/gi },
+    { label: "uh",          regex: /\buh+\b/gi },
+    { label: "you know",    regex: /\byou know\b/gi },
+    { label: "i mean",      regex: /\bi mean\b/gi },
+    { label: "kind of",     regex: /\bkind of\b/gi },
+    { label: "sort of",     regex: /\bsort of\b/gi },
+    { label: "like",        regex: /(?<!\bwould\s)(?<!'d\s)(?<!&#39;d\s)(?<!\blooks\s)(?<!\bfeels\s)(?<!\bseems\s)(?<!\bsounds\s)\blike\b(?!\s+to\b)/gi }
+  ];
+
+  // Pace thresholds. WPM here is measured over TOTAL elapsed time
+  // (including pauses), so it reads lower than pure articulation rate.
+  // Ideal band communicated to the AI coach: 110-150 WPM.
+  const slowWPM = 100;  // warn below this (after minSlowCheckSeconds)
+  const fastWPM = 160;  // warn above this (after 10s)
+  const minSlowCheckSeconds = 12; // avoid false slow warnings early on
+  const maxRecommendedSeconds = 40; // pitch guidance is 15-30s; warn past 40
+
+  // Increment when the AI rubric in generatePrompt() changes materially,
+  // so saved scores can be traced to the rubric that produced them.
+  // v1 = original 4x25 rubric; v2 = July 2026 revision (Conversation
+  // Design 30, Audience 10, strictness anchors, 15-30s target)
+  const RUBRIC_VERSION = 2;
+
+  // Browser localStorage is ~5 MB per site (varies slightly by browser)
+  const STORAGE_QUOTA_CHARS = 5000000; // approx; localStorage measures in UTF-16 chars
+  const STORAGE_WARN_PCT = 80;
+  const STORAGE_CRITICAL_PCT = 95;
+
+  // ---------------------------------------------------------------
+  // Utilities
+  // ---------------------------------------------------------------
+
+  function escapeHTML(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function setStatus(msg) {
+    document.getElementById('statusLine').textContent = msg;
+  }
+
+  // ---------------------------------------------------------------
+  // Tab Navigation (with keyboard support)
+  // ---------------------------------------------------------------
+
+  function openTab(evt, tabName) {
+    const tabContents = document.getElementsByClassName("tab-content");
+    for (let i = 0; i < tabContents.length; i++) {
+      tabContents[i].classList.remove("active");
+    }
+    const tabBtns = document.getElementsByClassName("tab-btn");
+    for (let i = 0; i < tabBtns.length; i++) {
+      tabBtns[i].classList.remove("active");
+      tabBtns[i].setAttribute("aria-selected", "false");
+      tabBtns[i].setAttribute("tabindex", "-1");
+    }
+    document.getElementById(tabName).classList.add("active");
+    evt.currentTarget.classList.add("active");
+    evt.currentTarget.setAttribute("aria-selected", "true");
+    evt.currentTarget.setAttribute("tabindex", "0");
+
+    if (tabName === 'savedTab') {
+      loadHistory();
+    }
+  }
+
+  // Arrow-key navigation between tabs
+  document.addEventListener('DOMContentLoaded', () => {
+    const tablist = document.querySelector('[role="tablist"]');
+    tablist.addEventListener('keydown', (e) => {
+      const tabs = Array.from(tablist.querySelectorAll('[role="tab"]'));
+      const idx = tabs.indexOf(document.activeElement);
+      if (idx === -1) return;
+      let next = null;
+      if (e.key === 'ArrowRight') next = tabs[(idx + 1) % tabs.length];
+      if (e.key === 'ArrowLeft')  next = tabs[(idx - 1 + tabs.length) % tabs.length];
+      if (e.key === 'Home')       next = tabs[0];
+      if (e.key === 'End')        next = tabs[tabs.length - 1];
+      if (next) {
+        e.preventDefault();
+        next.focus();
+        next.click();
+      }
+    });
+  });
+
+  // ---------------------------------------------------------------
+  // Speech Recognition
+  // ---------------------------------------------------------------
+
+  let recognition = null;
+  let speechSupported = false;
+  let isRecording = false;
+  let startTime;
+  let timerInterval;
+  let finalTranscript = '';
+  let cleanTextForPrompt = '';
+  let lastSpeechTime = Date.now();
+  let longestPause = 0;
+  let finalizeTimeout = null;
+  let sessionFinalized = false;
+
+  // Snapshot of the pitch that the current prompt/feedback belongs to.
+  // Captured when a recording is finalized so that later UI changes
+  // (e.g., switching the audience dropdown) can't corrupt a saved record.
+  let sessionSnapshot = null; // { audience, transcript, saved }
+
+  const SpeechRecognitionImpl = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+  if (SpeechRecognitionImpl) {
+    speechSupported = true;
+    recognition = new SpeechRecognitionImpl();
+    recognition.continuous = true;
+    recognition.interimResults = true;
+
+    recognition.onresult = (event) => {
+      lastSpeechTime = Date.now();
+      let interimTranscript = '';
+      for (let i = event.resultIndex; i < event.results.length; i++) {
+        if (event.results[i].isFinal) {
+          finalTranscript += event.results[i][0].transcript + ' ';
+        } else {
+          interimTranscript += event.results[i][0].transcript;
+        }
+      }
+      processTranscript(finalTranscript + interimTranscript);
+    };
+
+    recognition.onerror = (event) => {
+      // Fatal permission/device errors: stop cleanly instead of looping
+      if (event.error === 'not-allowed' || event.error === 'service-not-allowed' || event.error === 'audio-capture') {
+        isRecording = false;
+        clearInterval(timerInterval);
+        const btn = document.getElementById('recordBtn');
+        btn.textContent = 'Start Pitching';
+        btn.classList.remove('recording');
+        setStatus('Microphone access was blocked. Please allow microphone access in your browser settings, then try again.');
+        return;
+      }
+      if (event.error !== 'no-speech' && event.error !== 'network' && event.error !== 'aborted') {
+        console.error("Speech recognition error: " + event.error);
+      }
+    };
+
+    recognition.onend = () => {
+      if (isRecording) {
+        // Chrome ends recognition during silences; restart to keep listening
+        setTimeout(() => {
+          if (isRecording) {
+            try { recognition.start(); } catch (e) {}
+          }
+        }, 250);
+      } else {
+        // Recording was stopped by the user: final results have now been
+        // delivered, so it is safe to finalize the session.
+        finalizeSession();
+      }
+    };
+  } else {
+    // No alert on page load; show an inline message and disable recording
+    document.addEventListener('DOMContentLoaded', () => {
+      const warning = document.getElementById('browserWarning');
+      warning.classList.add('unsupported');
+      warning.textContent = 'Speech recognition is not supported in this browser. Please open this page in Google Chrome or Microsoft Edge to record your pitch.';
+      document.getElementById('recordBtn').disabled = true;
+    });
+  }
+
+  function toggleRecording() {
+    if (!speechSupported) return;
+    const btn = document.getElementById('recordBtn');
+    if (isRecording) {
+      isRecording = false;
+      sessionFinalized = false;
+      try { recognition.stop(); } catch (e) {}
+      clearInterval(timerInterval);
+      btn.textContent = 'Start Pitching';
+      btn.classList.remove('recording');
+      setStatus('Recording stopped. Finalizing transcript...');
+      // Safety net: if onend never fires (rare), finalize anyway
+      finalizeTimeout = setTimeout(finalizeSession, 1200);
+    } else {
+      finalTranscript = '';
+      cleanTextForPrompt = '';
+      longestPause = 0;
+      sessionSnapshot = null;
+      sessionFinalized = false;
+      document.getElementById('transcript').innerHTML = '';
+      document.getElementById('aiPrompt').value = 'Recording in progress...';
+      document.getElementById('wpmCard').classList.remove('warning-speed', 'warning-slow');
+      document.getElementById('durationCard').classList.remove('warning-speed');
+      document.getElementById('longestPause').textContent = '0s';
+
+      startTime = Date.now();
+      lastSpeechTime = Date.now();
+      timerInterval = setInterval(updateTimer, 1000);
+
+      try { recognition.start(); } catch (e) {}
+
+      btn.textContent = 'Stop Recording';
+      btn.classList.add('recording');
+      isRecording = true;
+      setStatus('Recording... deliver your pitch now.');
+    }
+  }
+
+  // Runs once per recording, after final speech results have arrived
+  function finalizeSession() {
+    if (sessionFinalized) return;
+    sessionFinalized = true;
+    if (finalizeTimeout) {
+      clearTimeout(finalizeTimeout);
+      finalizeTimeout = null;
+    }
+    cleanTextForPrompt = finalTranscript.trim();
+    if (cleanTextForPrompt) {
+      processTranscript(cleanTextForPrompt);
+      generatePrompt();
+      setStatus('Recording complete. Your AI coaching prompt is ready below.');
+    } else {
+      document.getElementById('aiPrompt').value = 'No speech was detected. Please try recording again.';
+      setStatus('No speech was detected.');
+    }
+  }
+
+  function resetSession() {
+    isRecording = false;
+    sessionFinalized = true; // suppress any pending finalize
+    if (finalizeTimeout) {
+      clearTimeout(finalizeTimeout);
+      finalizeTimeout = null;
+    }
+    try { recognition && recognition.stop(); } catch (e) {}
+    clearInterval(timerInterval);
+    finalTranscript = '';
+    cleanTextForPrompt = '';
+    longestPause = 0;
+    sessionSnapshot = null;
+
+    document.getElementById('transcript').innerHTML = 'Your pitch transcript will appear here in real-time...';
+    document.getElementById('aiPrompt').value = 'Your generated prompt will appear here after you record your pitch...';
+    document.getElementById('wordCount').textContent = '0';
+    document.getElementById('duration').textContent = '0s';
+    document.getElementById('wpm').textContent = '0';
+    document.getElementById('fillerCount').textContent = '0';
+    document.getElementById('longestPause').textContent = '0s';
+
+    const btn = document.getElementById('recordBtn');
+    btn.textContent = 'Start Pitching';
+    btn.classList.remove('recording');
+    document.getElementById('wpmCard').classList.remove('warning-speed', 'warning-slow');
+    document.getElementById('durationCard').classList.remove('warning-speed');
+    setStatus('Session discarded.');
+  }
+
+  function updateTimer() {
+    const durationSec = Math.floor((Date.now() - startTime) / 1000);
+    document.getElementById('duration').textContent = durationSec + 's';
+
+    // Duration warning: guidance is 30-45s; flag when clearly over
+    const durationCard = document.getElementById('durationCard');
+    if (durationSec > maxRecommendedSeconds) {
+      durationCard.classList.add('warning-speed');
+    }
+
+    const currentText = document.getElementById('transcript').innerText;
+    if (currentText.trim().length > 0) {
+      const currentPause = (Date.now() - lastSpeechTime) / 1000;
+      if (currentPause > longestPause) {
+        longestPause = Math.floor(currentPause);
+        document.getElementById('longestPause').textContent = longestPause + 's';
+      }
+    }
+    updateMetrics(durationSec);
+  }
+
+  function processTranscript(text) {
+    cleanTextForPrompt = text;
+    const words = text.trim().split(/\s+/).filter(w => w.length > 0);
+    const wordCount = words.length;
+
+    // Escape first (prevents HTML injection), then wrap filler matches
+    let highlightedText = escapeHTML(text);
+    let fillerCount = 0;
+
+    fillerPatterns.forEach(({ regex }) => {
+      const matches = highlightedText.match(regex);
+      if (matches) fillerCount += matches.length;
+      highlightedText = highlightedText.replace(regex, '<span class="highlight-filler">$&</span>');
+    });
+
+    document.getElementById('transcript').innerHTML = highlightedText;
+    document.getElementById('wordCount').textContent = wordCount;
+    document.getElementById('fillerCount').textContent = fillerCount;
+
+    const durationSec = Math.floor((Date.now() - startTime) / 1000);
+    calculateAndDisplayWPM(wordCount, durationSec);
+  }
+
+  function updateMetrics(durationSec) {
+    const text = document.getElementById('transcript').innerText;
+    const wordCount = text.trim().split(/\s+/).filter(w => w.length > 0).length;
+    calculateAndDisplayWPM(wordCount, durationSec);
+  }
+
+  function calculateAndDisplayWPM(wordCount, durationSec) {
+    if (durationSec > 0) {
+      const wpm = Math.round((wordCount / durationSec) * 60);
+      document.getElementById('wpm').textContent = wpm;
+      const wpmCard = document.getElementById('wpmCard');
+
+      wpmCard.classList.remove('warning-speed', 'warning-slow');
+      if (wpm > fastWPM && durationSec > 10) {
+        wpmCard.classList.add('warning-speed');       // too fast (red)
+      } else if (wpm < slowWPM && durationSec >= minSlowCheckSeconds && wordCount > 0) {
+        wpmCard.classList.add('warning-slow');        // too slow (amber)
+      }
+    }
+  }
+
+  function handleAudienceChange() {
+    generatePrompt();
+  }
+
+  function generatePrompt() {
+    if (!cleanTextForPrompt) return;
+
+    const wordCount = document.getElementById('wordCount').innerText;
+    const duration = document.getElementById('duration').innerText;
+    const wpm = document.getElementById('wpm').innerText;
+    const fillerCount = document.getElementById('fillerCount').innerText;
+    const maxPause = document.getElementById('longestPause').innerText;
+    const audience = document.getElementById('targetAudience').value;
+
+    // Snapshot what this prompt (and its eventual feedback) belongs to
+    sessionSnapshot = {
+      audience: audience,
+      transcript: cleanTextForPrompt.trim(),
+      saved: false
+    };
+
+    const promptText = `Act as an expert executive career coach for top-tier MBA students. I am practicing my professional networking pitch to connect with professionals in ${audience}. 
+
+Here are my delivery metrics:
+- Length: ${wordCount} words (${duration})
+- Speed: ${wpm} Words Per Minute
+- Filler Words Used: ${fillerCount}
+- Longest Pause: ${maxPause}
+
+Here is the transcript of my pitch:
+"${cleanTextForPrompt.trim()}"
+
+Please evaluate my pitch and assign a STRICT NUMBER SCORE out of 100 using the following 4 criteria. Be a tough grader: a score of 90+ means the pitch needs no substantive changes. Do not inflate scores.
+
+1. F.I.T. Framework (25 pts): Did I clearly articulate my Favorite Part, Insights Gained, and Transition Desired (roughly 8 points each)? If any of the three elements is missing, this criterion cannot score above 15.
+
+2. Conversation Design (30 pts): Does this sound like a NETWORKING PITCH rather than an interview introduction? Penalize resume walkthroughs and fact-dumps that a listener cannot connect with. Reward multiple connection points a listener could naturally pick up on, and an ending with an open-ended question that invites engagement.
+
+3. Delivery & Authenticity (25 pts): The WPM figure is measured over total elapsed time including pauses, so the ideal range is roughly 110-150 WPM. Are filler words or pauses distracting? Does the language sound natural and conversational rather than scripted or memorized? A networking pitch should run 15-30 seconds (roughly 35-75 words); penalize pitches that run well over.
+
+4. Target Audience Alignment (10 pts): Does this highlight skills or keywords that resonate with a ${audience} audience?
+
+FORMAT YOUR RESPONSE EXACTLY AS FOLLOWS:
+SCORE: [Insert Number]/100
+[Provide 2 specific things I did well]
+[Provide 2 actionable ways to improve]
+[Provide a one-sentence suggested rewrite of the weakest part of my pitch]`;
+
+    document.getElementById('aiPrompt').value = promptText;
+  }
+
+  async function copyPrompt() {
+    const promptBox = document.getElementById('aiPrompt');
+    if (!promptBox.value || promptBox.value === 'Recording in progress...' || promptBox.value === 'Your generated prompt will appear here after you record your pitch...') return;
+
+    try {
+      await navigator.clipboard.writeText(promptBox.value);
+    } catch (e) {
+      // Fallback for older browsers / non-secure contexts
+      promptBox.select();
+      document.execCommand('copy');
+    }
+    const confirmation = document.getElementById('copyConfirmation');
+    confirmation.style.display = 'inline';
+    setTimeout(() => { confirmation.style.display = 'none'; }, 3000);
+  }
+
+  // ---------------------------------------------------------------
+  // Feedback Saving
+  // ---------------------------------------------------------------
+
+  // Auto-extract "SCORE: NN/100" from pasted feedback into the score field
+  function autoExtractScore() {
+    const scoreInput = document.getElementById('aiScore');
+    if (scoreInput.value !== '') return; // don't overwrite manual entry
+    const text = document.getElementById('userFeedback').value;
+    const match = text.match(/SCORE:\s*(\d{1,3})\s*\/\s*100/i);
+    if (match) {
+      const num = Math.max(0, Math.min(100, parseInt(match[1], 10)));
+      scoreInput.value = num;
+    }
+  }
+
+  function saveFeedback() {
+    const feedbackText = document.getElementById('userFeedback').value.trim();
+    const scoreVal = document.getElementById('aiScore').value;
+
+    if (!feedbackText) {
+      setStatus('');
+      alert("Please paste your AI coaching feedback before saving.");
+      return;
+    }
+
+    let parsedScore = parseInt(scoreVal, 10);
+    if (isNaN(parsedScore)) {
+      parsedScore = "N/A";
+    } else {
+      parsedScore = Math.max(0, Math.min(100, parsedScore)); // clamp 0-100
+    }
+
+    // Use the snapshot captured when the prompt was generated, so a
+    // dropdown change after recording can't mislabel the saved record.
+    let audience, savedTranscript;
+    if (sessionSnapshot) {
+      if (sessionSnapshot.saved) {
+        const again = confirm("You already saved feedback for this pitch recording. Save another entry for the same pitch?");
+        if (!again) return;
+      }
+      audience = sessionSnapshot.audience;
+      savedTranscript = sessionSnapshot.transcript;
+    } else {
+      audience = document.getElementById('targetAudience').value;
+      savedTranscript = "[Transcript not recorded in current session]";
+    }
+
+    const timestamp = Date.now();
+    const dateStr = new Date().toLocaleString();
+
+    const record = {
+      date: dateStr,
+      timestamp: timestamp,
+      audience: audience,
+      score: parsedScore,
+      rubricVersion: RUBRIC_VERSION,
+      transcript: savedTranscript,
+      feedback: feedbackText
+    };
+
+    // 1. Save the full record (transcript + feedback) to the history store
+    const history = getHistory();
+    history.unshift(record);
+    if (!trySetItem('pitchHistory', JSON.stringify(history))) {
+      alert("Browser storage is full, so this feedback could not be saved.\n\nGo to the Saved History tab, export a backup, then delete older saved feedback entries to free space. Your progress chart points are tiny and are not the problem.");
+      return;
+    }
+
+    // 2. Save a lightweight score point to the chart log (separate store)
+    if (typeof parsedScore === 'number') {
+      const scoreLog = getScoreLog();
+      scoreLog.push({ timestamp: timestamp, date: dateStr, audience: audience, score: parsedScore, rubricVersion: RUBRIC_VERSION });
+      trySetItem('pitchScoreLog', JSON.stringify(scoreLog)); // ~100 bytes; failure is non-fatal
+    }
+
+    if (sessionSnapshot) sessionSnapshot.saved = true;
+
+    document.getElementById('userFeedback').value = '';
+    document.getElementById('aiScore').value = '';
+
+    const confirmation = document.getElementById('saveConfirmation');
+    confirmation.style.display = 'inline';
+    setTimeout(() => { confirmation.style.display = 'none'; }, 3000);
+
+    loadHistory();
+  }
+
+  // setItem wrapper that reports quota failures instead of throwing
+  function trySetItem(key, value) {
+    try {
+      localStorage.setItem(key, value);
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  // ---------------------------------------------------------------
+  // History & Progress Chart
+  // ---------------------------------------------------------------
+
+  let progressChartInstance = null;
+
+  function getHistory() {
+    try {
+      const h = JSON.parse(localStorage.getItem('pitchHistory'));
+      return Array.isArray(h) ? h : [];
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function getScoreLog() {
+    try {
+      const s = JSON.parse(localStorage.getItem('pitchScoreLog'));
+      return Array.isArray(s) ? s : [];
+    } catch (e) {
+      return [];
+    }
+  }
+
+  // One-time migration: users of the previous version have chart data
+  // embedded in pitchHistory but no separate score log yet
+  function migrateScoreLogIfNeeded() {
+    if (localStorage.getItem('pitchScoreLog') !== null) return;
+    const history = getHistory();
+    if (history.length === 0) return;
+    const scoreLog = [...history].reverse() // oldest first
+      .filter(item => typeof item.score === 'number')
+      .map(item => ({
+        timestamp: item.timestamp || null,
+        date: item.date,
+        audience: item.audience,
+        score: item.score
+      }));
+    trySetItem('pitchScoreLog', JSON.stringify(scoreLog));
+  }
+  document.addEventListener('DOMContentLoaded', migrateScoreLogIfNeeded);
+
+  // ---------------------------------------------------------------
+  // Storage meter
+  // ---------------------------------------------------------------
+
+  function updateStorageMeter() {
+    let usedChars = 0;
+    for (let i = 0; i < localStorage.length; i++) {
+      const key = localStorage.key(i);
+      const val = localStorage.getItem(key) || '';
+      usedChars += key.length + val.length;
+    }
+    // localStorage stores UTF-16: ~2 bytes per char
+    const usedKB = Math.round((usedChars * 2) / 1024);
+    const pct = Math.min(100, Math.round((usedChars / STORAGE_QUOTA_CHARS) * 100));
+
+    const meter = document.getElementById('storageMeter');
+    const text = document.getElementById('storageMeterText');
+    const fill = document.getElementById('storageMeterFill');
+
+    fill.style.width = pct + '%';
+    meter.classList.remove('level-warn', 'level-critical');
+
+    let msg = `Browser storage used: ${usedKB.toLocaleString()} KB of ~5,000 KB (${pct}%).`;
+    if (pct >= STORAGE_CRITICAL_PCT) {
+      meter.classList.add('level-critical');
+      msg += ' Storage is nearly full — export a backup now, then delete older saved feedback entries. New feedback may fail to save.';
+    } else if (pct >= STORAGE_WARN_PCT) {
+      meter.classList.add('level-warn');
+      msg += ' Storage is getting full. Consider exporting a backup and deleting older saved feedback entries. Deleting entries does not remove points from your progress chart.';
+    }
+    text.textContent = msg;
+  }
+
+  function loadHistory() {
+    const container = document.getElementById('historyContainer');
+    const history = getHistory();
+
+    updateStorageMeter();
+
+    // 1. Render History List (all user-provided content escaped)
+    if (history.length === 0) {
+      container.innerHTML = '<p>No saved feedback yet. Complete a recording and save your AI coaching to see it here.</p>';
+    } else {
+      let html = '';
+      history.forEach((item, index) => {
+        const bgColor = audienceColors[item.audience] || '#333';
+        const displayScore = (typeof item.score === 'number') ? `${item.score}/100` : 'No Score';
+
+        html += `
+          <div class="saved-item">
+            <div class="saved-score-badge">${escapeHTML(displayScore)}</div>
+            <div class="saved-date">${escapeHTML(item.date)}
+              <span class="saved-audience" style="background-color: ${bgColor};">${escapeHTML(item.audience)}</span>
+            </div>
+            <strong>Your Pitch:</strong>
+            <p style="font-size: 14px; color: #444; font-style: italic;">"${escapeHTML(item.transcript)}"</p>
+            <strong>Coach Feedback:</strong>
+            <p style="white-space: pre-wrap; font-size: 14px;">${escapeHTML(item.feedback)}</p>
+            <button class="delete-entry-btn" onclick="deleteEntry(${index})">Delete this entry (chart point kept)</button>
+          </div>
+        `;
+      });
+      container.innerHTML = html;
+    }
+
+    // 2. Render Chart from its own store (independent of history entries)
+    renderChart(getScoreLog());
+  }
+
+  function deleteEntry(index) {
+    if (!confirm("Delete this saved pitch entry (transcript and feedback)?\n\nIts score point will stay on the progress chart. This cannot be undone.")) return;
+    const history = getHistory();
+    history.splice(index, 1);
+    trySetItem('pitchHistory', JSON.stringify(history));
+    loadHistory();
+  }
+
+  function renderChart(scoreLog) {
+    const chartWrapper = document.getElementById('chartWrapper');
+    const placeholder = document.getElementById('chartPlaceholder');
+
+    // Only entries with a numerical score can be plotted
+    const validHistory = scoreLog.filter(item => typeof item.score === 'number');
+
+    if (validHistory.length < 2 || typeof Chart === 'undefined') {
+      chartWrapper.style.display = 'none';
+      placeholder.style.display = 'block';
+      return;
+    }
+
+    chartWrapper.style.display = 'block';
+    placeholder.style.display = 'none';
+
+    // Score log is already stored oldest-to-newest
+    const chronological = validHistory;
+
+    const labels = chronological.map((_, index) => `Pitch ${index + 1}`);
+    const dataScores = chronological.map(item => item.score);
+    const pointColors = chronological.map(item => audienceColors[item.audience] || '#000000');
+
+    // Legend: show only the audiences that actually appear in the data,
+    // in the fixed anchored-color order
+    const usedAudiences = new Set(chronological.map(item => item.audience));
+    const legendBox = document.getElementById('customLegend');
+    let legendHTML = '';
+    for (const [audience, color] of Object.entries(audienceColors)) {
+      if (usedAudiences.has(audience)) {
+        legendHTML += `<div class="legend-item"><div class="legend-color" style="background-color: ${color};"></div>${escapeHTML(audience)}</div>`;
+      }
+    }
+    legendBox.innerHTML = legendHTML;
+
+    const ctx = document.getElementById('progressChart').getContext('2d');
+
+    if (progressChartInstance) {
+      progressChartInstance.destroy();
+    }
+
+    progressChartInstance = new Chart(ctx, {
+      type: 'line',
+      data: {
+        labels: labels,
+        datasets: [{
+          label: 'Pitch Score',
+          data: dataScores,
+          borderWidth: 3,
+          // Single continuous line, but each segment takes the anchored
+          // color of the pitch it leads INTO (its right-hand point)
+          segment: {
+            borderColor: (ctx) => pointColors[ctx.p1DataIndex]
+          },
+          borderColor: pointColors[pointColors.length - 1], // fallback
+          pointBackgroundColor: pointColors,
+          pointBorderColor: '#ffffff',
+          pointBorderWidth: 2,
+          pointRadius: 6,
+          pointHoverRadius: 8,
+          fill: false,
+          tension: 0.2
+        }]
+      },
+      options: {
+        responsive: true,
+        plugins: {
+          legend: {
+            display: false // custom HTML legend keyed to audiences
+          },
+          tooltip: {
+            callbacks: {
+              label: function(context) {
+                const item = chronological[context.dataIndex];
+                return `Score: ${item.score} | ${item.audience}`;
+              },
+              afterLabel: function(context) {
+                const item = chronological[context.dataIndex];
+                const lines = [];
+                if (item.date) lines.push(item.date);
+                const rv = (typeof item.rubricVersion === 'number') ? item.rubricVersion : 1;
+                if (rv !== RUBRIC_VERSION) lines.push(`Scored under older rubric (v${rv}) — not directly comparable`);
+                return lines.join('\n');
+              }
+            }
+          }
+        },
+        scales: {
+          y: {
+            beginAtZero: false,
+            min: 0,
+            max: 100,
+            title: {
+              display: true,
+              text: 'AI Score (0-100)'
+            }
+          }
+        }
+      }
+    });
+  }
+
+  function exportHistory() {
+    const history = getHistory();
+    const scoreLog = getScoreLog();
+    if (history.length === 0 && scoreLog.length === 0) {
+      alert("No history to export yet.");
+      return;
+    }
+    const bundle = {
+      tool: "eccles-networking-pitch-coach",
+      version: 2,
+      exportedAt: new Date().toISOString(),
+      history: history,
+      scoreLog: scoreLog
+    };
+    const blob = new Blob([JSON.stringify(bundle, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'pitch-coach-history.json';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  }
+
+  // Import: accepts a v2 bundle {history, scoreLog} or a legacy plain
+  // array of history records. Merges with existing data, deduplicating.
+  function importHistory(event) {
+    const file = event.target.files && event.target.files[0];
+    event.target.value = ''; // allow re-importing the same file later
+    if (!file) return;
+
+    const reader = new FileReader();
+    reader.onload = () => {
+      let data;
+      try {
+        data = JSON.parse(reader.result);
+      } catch (e) {
+        alert("Import failed: that file is not valid JSON.");
+        return;
+      }
+
+      let importedHistory, importedScoreLog;
+      if (Array.isArray(data)) {
+        // Legacy export: plain array of history records
+        importedHistory = data;
+        importedScoreLog = null;
+      } else if (data && Array.isArray(data.history)) {
+        importedHistory = data.history;
+        importedScoreLog = Array.isArray(data.scoreLog) ? data.scoreLog : null;
+      } else {
+        alert("Import failed: this doesn't look like a Pitch Coach export file.");
+        return;
+      }
+
+      // Validate and sanitize records; reject anything without the
+      // minimum expected shape
+      const isValidRecord = (r) =>
+        r && typeof r === 'object' &&
+        typeof r.date === 'string' &&
+        typeof r.audience === 'string' &&
+        typeof r.feedback === 'string';
+
+      const cleanHistory = importedHistory.filter(isValidRecord).map(r => ({
+        date: r.date,
+        timestamp: (typeof r.timestamp === 'number') ? r.timestamp : null,
+        audience: r.audience,
+        score: (typeof r.score === 'number') ? Math.max(0, Math.min(100, r.score)) : "N/A",
+        rubricVersion: (typeof r.rubricVersion === 'number') ? r.rubricVersion : 1,
+        transcript: (typeof r.transcript === 'string') ? r.transcript : "",
+        feedback: r.feedback
+      }));
+
+      if (cleanHistory.length === 0 && !importedScoreLog) {
+        alert("Import failed: no valid pitch records were found in that file.");
+        return;
+      }
+
+      // Merge history, deduplicating on timestamp (or date+feedback for
+      // legacy records without timestamps)
+      const dedupeKey = (r) => r.timestamp ? 't' + r.timestamp : 'd' + r.date + '|' + r.feedback.slice(0, 60);
+      const existingHistory = getHistory();
+      const seen = new Set(existingHistory.map(dedupeKey));
+      let addedEntries = 0;
+      cleanHistory.forEach(r => {
+        if (!seen.has(dedupeKey(r))) {
+          existingHistory.push(r);
+          seen.add(dedupeKey(r));
+          addedEntries++;
+        }
+      });
+      // Keep newest-first ordering (falls back to leaving order when
+      // timestamps are missing)
+      existingHistory.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+
+      // Merge score log: use the imported log if present; otherwise
+      // derive points from imported history records with numeric scores
+      const importedPoints = (importedScoreLog ||
+        [...cleanHistory].reverse()
+          .filter(r => typeof r.score === 'number')
+          .map(r => ({ timestamp: r.timestamp, date: r.date, audience: r.audience, score: r.score, rubricVersion: r.rubricVersion }))
+      ).filter(p => p && typeof p.score === 'number' && typeof p.audience === 'string');
+
+      const pointKey = (p) => (p.timestamp ? 't' + p.timestamp : 'd' + p.date) + '|' + p.audience + '|' + p.score;
+      const existingLog = getScoreLog();
+      const seenPoints = new Set(existingLog.map(pointKey));
+      let addedPoints = 0;
+      importedPoints.forEach(p => {
+        if (!seenPoints.has(pointKey(p))) {
+          existingLog.push(p);
+          seenPoints.add(pointKey(p));
+          addedPoints++;
+        }
+      });
+      existingLog.sort((a, b) => (a.timestamp || 0) - (b.timestamp || 0)); // oldest first
+
+      const okHistory = trySetItem('pitchHistory', JSON.stringify(existingHistory));
+      const okLog = trySetItem('pitchScoreLog', JSON.stringify(existingLog));
+      if (!okHistory || !okLog) {
+        alert("Import partially failed: browser storage is full. Delete older saved feedback entries and try again.");
+      }
+
+      const confirmation = document.getElementById('importConfirmation');
+      confirmation.textContent = `Import complete: ${addedEntries} feedback entr${addedEntries === 1 ? 'y' : 'ies'} and ${addedPoints} chart point${addedPoints === 1 ? '' : 's'} added (duplicates skipped).`;
+      confirmation.style.display = 'inline';
+      setTimeout(() => { confirmation.style.display = 'none'; }, 6000);
+
+      loadHistory();
+    };
+    reader.onerror = () => alert("Import failed: the file could not be read.");
+    reader.readAsText(file);
+  }
+
+  // Clears saved feedback entries (transcripts + coaching text) ONLY.
+  // The progress chart keeps its score points.
+  function clearHistory() {
+    if (confirm("Delete ALL saved feedback entries (transcripts and coaching text)?\n\nYour progress chart will NOT be affected. This cannot be undone.")) {
+      localStorage.removeItem('pitchHistory');
+      loadHistory();
+    }
+  }
+
+  // Clears the progress chart score points ONLY.
+  // Saved feedback entries are untouched.
+  function clearChart() {
+    if (confirm("Delete ALL progress chart score points?\n\nYour saved feedback entries will NOT be affected. This cannot be undone.")) {
+      localStorage.removeItem('pitchScoreLog');
+      if (progressChartInstance) {
+        progressChartInstance.destroy();
+        progressChartInstance = null;
+      }
+      loadHistory();
+    }
+  }
+</script>
+</body>
+</html>
