@@ -6,9 +6,7 @@ A browser-based tool for practicing and refining your networking pitch. Record y
 
 ---
 
-## Live Link
-
-**[Networking Pitch]( https://coryjburk.github.io/networking-pitch_vc/ )**
+## **▶ Live tool:** **[Networking Pitch]( https://coryjburk.github.io/networking-pitch_vc/ )**
 
 ---
 
@@ -146,4 +144,6 @@ History is stored per-browser, per-device. Use Export/Import to move it. There's
 
 ---
 
-*Networking Pitch Coach · Full-Time MBA Program · David Eccles School of Business · University of Utah*
+_*Networking Pitch Coach · Developed by Cory Burk, Senior Manager, Program Management 
+Full-Time MBA Program · David Eccles School of Business.
+© 2026 University of Utah, David Eccles School of Business. All rights reserved._
